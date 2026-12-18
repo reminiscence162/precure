@@ -49,14 +49,22 @@ button.b.o{background:none;color:var(--rose)}button.b.x{padding:0 11px;font-size
 .sec{display:flex;align-items:center;gap:14px;margin:22px 0 12px}.sec::before,.sec::after{content:"";flex:1;border-top:1.5px dashed var(--line)}
 .ov{position:fixed;inset:0;background:rgba(40,25,40,.55);z-index:50;display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:20px 12px}
 .md{width:min(560px,100%);margin:0}
+#gate{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#ffdfeb,#ffeff5 55%,#fff8fb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;overflow:auto}
+#gate img{width:min(420px,80vw);height:auto}
+#gate .opt{display:flex;flex-direction:column;align-items:center;gap:8px}
+#gate .opt span{font-weight:700;font-size:18px;color:#7a4a60}
+#gate button.b{font-size:18px;padding:12px 32px}
 footer{text-align:center;padding:10px 0 40px}footer a{color:var(--sub);font-size:13px}
 @media(max-width:760px){nav{order:3;flex:1 0 100%;justify-content:flex-start}.d{min-height:56px}.chip{display:none}}
 </style></head><body>
+<div id="gate"><img src="logo.png" alt="PRECURE">
+<div class="opt"><span>처음 오셨나요?</span><button class="b" data-a="gate" data-v="guide">📖 이용 방법 보기</button></div>
+<div class="opt"><span>사용할 줄 알아요!</span><button class="b" data-a="gate" data-v="home">💖 사용하러 가기</button></div></div>
 <header><span class="logo">✿ PRECURE ALL STARS</span>
 <nav><button data-a="go" data-v="home">달력</button><button data-a="go" data-v="works">프리큐어</button><button data-a="go" data-v="bots">봇 목록</button><button data-a="go" data-v="diary">다이어리</button><button data-a="go" data-v="ev">공지·이벤트</button><button data-a="go" data-v="stk">스티커</button><button data-a="go" data-v="me">내 정보</button></nav>
-<button class="b" data-a="guide">이용 가이드</button><button class="b o" id="mus">♪ 재생</button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio></header>
+<button class="b o" id="mus">♪ 재생</button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio></header>
 <main id="M"><div class="box">불러오는 중…</div></main>
-<footer><a href="#" data-a="adm">관리자</a></footer>
+<footer><a href="#" data-a="go" data-v="guide">이용 가이드</a> · <a href="#" data-a="adm">관리자</a></footer>
 <script>
 /* ================= ★ 여기에 Supabase 값 2개를 붙여넣으세요 ★ =================
    Supabase 프로젝트 → Project Settings → API 에서 복사
@@ -90,7 +98,7 @@ async function reload(){
 function render(){
   const a=document.activeElement; if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('#M').contains(a))return;
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===({work:'works',bot:'bots'}[v]||v)));
-  ({home,works,work,bots,stk,bot,diary,ev,me:mepage}[v]||home)();
+  ({home,works,work,bots,stk,bot,diary,ev,me:mepage,guide:gv}[v]||home)();
 }
 const go=(x,i)=>{v=x;vid=i||null;md=false;flash='';render();scrollTo(0,0)};
 
@@ -160,6 +168,8 @@ function ev(){
   <div style="margin:10px 0 14px;padding:12px;border:1.5px dashed var(--line);border-radius:14px"><h3>이벤트 올리기</h3><input id="et" placeholder="제목"><input id="ed" placeholder="진행 날짜 (예: 2027-02-01 ~ 02-14)"><textarea id="eb2" rows="3" placeholder="내용 · 참여 방법"></textarea><input id="el" placeholder="관련 링크 (https://...)"><input id="eh" placeholder="주최 봇 아이디 (@ 제외)" value="${esc(me.handle)}"><button class="b" data-a="addev">이벤트 등록</button><div class="msg">${esc(flash)}</div></div>
   ${V.map(row).join('')||'<p class="sm">아직 올라온 이벤트가 없어요. 첫 이벤트를 열어 보세요!</p>'}</div>`;
 }
+const GUIDE="안녕하세요! 🌸 PRECURE ALL STARS에 오신 걸 환영해요.\n여기는 프리큐어 수동봇 운영자들이 모여서 일정도 나누고, 다이어리도 꾸미고, 서로 놀러 다니는 작은 공간이에요.\n✅ 로그인도, 가입도 없어요! 링크만 열면 바로 쓸 수 있어요.\n\n━━━━━━━━━━━━━━\n🚀 제일 먼저 이것만 하세요 (1분이면 끝!)\n1️⃣ 위쪽 메뉴의 「내 정보」를 눌러요.\n2️⃣ 내 봇의 X 아이디를 적고(@는 빼고!) 「저장」을 눌러요.\n3️⃣ 「프리큐어」 메뉴에서 내가 맡은 작품 로고를 눌러요.\n4️⃣ 아래쪽 「내 봇 등록하기」에서 캐릭터를 고르고, X 아이디를 적고, 「등록하기」를 눌러요.\n끝! 이제 「봇 목록」에 내가 나와요 🎉\n(내 캐릭터가 목록에 없으면 「새 캐릭터 이름 직접 입력」을 골라서 이름을 적으면 돼요)\n\n━━━━━━━━━━━━━━\n📅 달력\n• 날짜를 누르면 그날 사람들이 남긴 기록이 쭉 나와요. 누가 몇 시에 썼는지도 보여요 👀\n• 같은 창에서 내 기록도 바로 남길 수 있어요. 아이디를 적고, 글을 쓰고, 「기록하기」!\n• 「나만 보기」에 체크하면 나만 볼 수 있어요 🔒\n• 스티커를 붙이면 다꾸처럼 날짜 칸이 꾸며져요 ✨\n\n🌈 프리큐어\n• 역대 프리큐어 작품이 모여 있어요. 로고를 누르면 그 작품의 캐릭터들이 나와요.\n• 캐릭터 카드에는 그 캐릭터를 맡은 봇들의 X 아이디가 있어요. 아이디를 누르면 바로 X로 이동해요 🐦\n• 카드 아래 칸에 내 아이디를 적고 「추가」를 누르면 내 아이디도 올라가요.\n• 한 사람이 캐릭터를 여러 명 맡아도 괜찮아요. 캐릭터마다 등록하면 돼요 👯\n\n🤖 봇 목록\n• 등록된 봇들이 모여 있어요. 아이디로 검색할 수 있어요 🔍\n• 봇을 누르면 그 봇의 미니홈피로 들어가요. 프로필, 방명록, 공개 다이어리가 있어요 🏠\n• 방명록에 응원 한마디 남겨 보세요 💌\n\n📔 다이어리\n• 오늘 있었던 일, 봇 운영 이야기를 적는 곳이에요.\n• 공개로 쓰면 내 미니홈피에도 나오고, 「나만 보기」로 쓰면 나만 볼 수 있어요 🔒\n\n📣 공지·이벤트\n• 공지사항은 운영자만 써요.\n• 이벤트(합작, 교류, 기념일 등)는 누구나 올릴 수 있어요! 제목, 날짜, 내용을 적어서 같이 놀 사람을 모아 보세요 🎊\n\n🎀 스티커\n• 투명 배경 PNG 그림을 올려서 나만의 스티커를 만들어요.\n• 「모두와 공유」를 켜면 다른 사람도 쓸 수 있어요 🎁\n• 올린 스티커는 달력에서 날짜를 누르고 「스티커 붙이기」로 붙여요. 크기와 기울기도 바꿀 수 있어요.\n\n👤 내 정보\n• 프로필 사진, 자기소개, 나만의 색깔을 정할 수 있어요 🎨\n• ⚠️ 「내 복구 코드」를 꼭 복사해서 메모해 두세요!\n  인터넷 사용 기록을 지우면 내 글을 지울 수 있는 열쇠와 「나만 보기」 글이 안 보이게 돼요. 그때 복구 코드를 붙여넣으면 다시 돌아와요 🔑 (남에게 알려 주면 안 돼요!)\n\n━━━━━━━━━━━━━━\n💡 알아 두면 좋아요\n• 쓴 글은 인터넷 기록을 지워도 사라지지 않아요 (서버에 저장돼요) 💾\n• 내가 쓴 글은 내 컴퓨터(휴대폰)에서만 지울 수 있어요. 잘못 올라온 글은 운영자에게 알려 주세요 🙏\n• 음악이 듣고 싶으면 맨 위 오른쪽 「♪ 재생」을 눌러요 🎵\n• 서로 예의를 지키면서 즐겁게 놀아요 💕";
+function gv(){$('#M').innerHTML=`<div class="box"><h2>📖 처음 오셨나요? 이용 안내서</h2><div style="white-space:pre-wrap;margin-top:12px">${esc(GUIDE)}</div><p style="text-align:center;margin-top:18px"><button class="b" data-a="go" data-v="home">💖 사용하러 가기</button></p></div>`}
 function mepage(){
   const p=prof(me.handle);
   $('#M').innerHTML=`<div class="box"><h2>내 정보</h2><p class="sm">봇 아이디를 정하고 프로필을 꾸며 보세요. 아이디는 먼저 등록한 사람이 가져요.</p>
@@ -187,7 +197,7 @@ document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-a]');if(!t||(t.dataset.a==='close'&&e.target!==t))return;const d=t.dataset;
   switch(d.a){
    case 'go':return go(d.v);
-   case 'guide':{go('ev');const g=EV.find(e=>e.kind!=='event'&&/이용 안내서/.test(e.title))||EV.find(e=>e.kind!=='event');setTimeout(()=>{const el=g&&document.getElementById('e'+g.id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.style.background='rgba(255,241,168,.35)';el.style.borderRadius='12px';el.style.padding='8px'}},60);return}
+   case 'gate':{try{sessionStorage.setItem('seen','1')}catch(x){}$('#gate').style.display='none';const a=$('#bgm');a.volume=.5;a.play().then(()=>{$('#mus').textContent='♪ 끄기'}).catch(()=>{});return go(d.v)}
    case 'bot':return go('bot',d.id);
    case 'gpost':return run(async()=>{const h=hand(),b=$('#gb').value.trim();if(!b)return;must(await sb.from('guestbook').insert({host:d.id,handle:h,body:b,owner_key:me.key}))});
    case 'dpost':return run(async()=>{const h=hand(),b=$('#dbody').value.trim();if(!b)return;must(await sb.from('diary').insert({handle:h,body:b,is_private:$('#dp').checked,owner_key:me.key}))});
@@ -214,6 +224,7 @@ document.addEventListener('click',async e=>{
      must(await sb.rpc('admin_set_work',{p_adm:adm,p_id:i,p_title:$('#wt').value.trim(),p_year:y,p_logo:await up($('#wf').files[0]),p_catch:$('#wc').value}))});
   }
 });
+try{if(sessionStorage.getItem('seen'))$('#gate').style.display='none'}catch(e){}
 hashKey().then(reload);
 sb.channel('rt').on('postgres_changes',{event:'*',schema:'public'},()=>{clearTimeout(tt);tt=setTimeout(reload,500)}).subscribe();
 </script></body></html>
