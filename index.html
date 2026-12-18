@@ -82,7 +82,7 @@ async function reload(){
   const y=cur.getFullYear(),m=cur.getMonth(),f=iso(new Date(y,m,1)),l=iso(new Date(y,m+1,0));
   const q=t=>sb.from(t).select('*');
   const r=await Promise.all([q('works').order('sort'),q('characters').order('created_at'),q('links').order('created_at'),q('entries').gte('day',f).lte('day',l).order('created_at'),q('stickers').order('created_at',{ascending:false}),q('placed').gte('day',f).lte('day',l),q('profiles'),q('diary').order('created_at',{ascending:false}),q('guestbook').order('created_at',{ascending:false}),q('events').order('created_at',{ascending:false})]);
-  if(r[0].error){$('#M').innerHTML='<div class="box">서버에 연결하지 못했어요. index.html 위쪽의 Supabase 값 2개가 맞는지 확인해 주세요.</div>';return}
+  if(r[0].error){$('#M').innerHTML='<div class="box">서버에 연결하지 못했어요.<p class="sm">오류 내용: '+esc(r[0].error.message||JSON.stringify(r[0].error))+'</p></div>';return}
   [W,C,L,E,S,P,PR,D,G,EV]=r.map(x=>x.data||[]);const mp=await sb.rpc('my_private',{p_key:me.key});MP=mp.data||{entries:[],diary:[]};render();
 }
 function render(){
