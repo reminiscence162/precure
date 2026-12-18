@@ -32,7 +32,7 @@ button.b.o{background:none;color:var(--rose)}button.b.x{padding:0 11px;font-size
 .chip{display:block;background:rgba(205,184,255,.4);border-radius:6px;padding:0 5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between}
 .av.big{width:84px;height:84px;font-size:34px}
-.av{width:36px;height:36px;object-fit:cover;border-radius:50%;background:var(--lav);color:#3b2f45;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.av{width:36px;height:36px;object-fit:cover;object-position:50% 15%;border-radius:50%;background:var(--lav);color:#3b2f45;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
 .ent{scroll-margin-top:90px;display:flex;gap:10px;border-bottom:1px dashed var(--line);padding:8px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .card{border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center}
@@ -60,7 +60,7 @@ footer{text-align:center;padding:10px 0 40px}footer a{color:var(--sub);font-size
 </style></head><body>
 <div id="gate"><img src="logo.png" alt="PRECURE">
 <div class="opt"><span>처음 오셨나요?</span><button class="b" data-a="gate" data-v="guide">📖 이용 방법 보기</button></div>
-<div class="opt"><span>사용할 줄 알아요!</span><button class="b" data-a="gate" data-v="home">💖 사용하러 가기</button></div></div>
+<div class="opt"><span>사용할 줄 알아요!</span><button class="b" data-a="gate" data-v="home">💖 사용하러 가기</button></div><p style="color:#7a4a60;font-size:14px;margin:0">💻 PC로 이용하시는 것을 권장해요</p></div>
 <header><span class="logo">✿ PRECURE ALL STARS</span>
 <nav><button data-a="go" data-v="home">달력</button><button data-a="go" data-v="works">프리큐어</button><button data-a="go" data-v="bots">봇 목록</button><button data-a="go" data-v="diary">다이어리</button><button data-a="go" data-v="ev">공지·이벤트</button><button data-a="go" data-v="stk">스티커</button><button data-a="go" data-v="me">내 정보</button></nav>
 <span id="admb" class="sm" style="color:var(--rose);font-weight:700"></span><button class="b o" id="mus">♪ 재생</button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio></header>
@@ -82,8 +82,8 @@ const xid=s=>(s||'').trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?(x|twi
 const lk=t=>esc(t).replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:var(--rose)">$1</a>');
 let curA='';
 const hc=h=>{const p=prof(h);if(p&&/^#[0-9a-f]{6}$/i.test(p.color||''))return p.color;return '#b5adb3'};
-const OK={post:'기록했어요! ✏️',place:'스티커를 붙였어요! ✨',upl:'스티커를 올렸어요! 🎀',addid:'아이디를 추가했어요! 🐦',reg:'등록했어요! 🎉',gpost:'방명록을 남겼어요! 💌',dpost:'일기를 저장했어요! 📔',saveprof:'저장됐어요! 🌸',mylink:'캐릭터를 추가했어요! 🌈',addev:'이벤트를 올렸어요! 🎊',addnotice:'공지를 올렸어요!',del:'삭제했어요.',addwork:'작품을 저장했어요!',pin:'변경했어요.'};
-function toast(t,bad){const d=document.createElement('div');d.className='toast';d.textContent=t;if(bad)d.style.background='var(--rose)';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+const OK={post:'기록했어요! ✏️',place:'스티커를 붙였어요! ✨',upl:'스티커를 올렸어요! 🎀',addid:'아이디를 추가했어요! 🐦',reg:'등록했어요! 🎉',gpost:'방명록을 남겼어요! 💌',dpost:'일기를 저장했어요! 📔',saveprof:'저장됐어요! 🌸',mylink:'캐릭터를 추가했어요! 🌈',addev:'이벤트를 올렸어요! 🎊',addnotice:'공지를 올렸어요!',del:'삭제했어요.',addwork:'작품을 저장했어요!',pin:'변경했어요.',addchar:'캐릭터를 추가했어요! 🌈',bulkchar:'캐릭터를 추가했어요! 🌈'};
+function toast(t,bad,keep){const d=document.createElement('div');d.className='toast';d.textContent=t;if(bad)d.style.background='var(--rose)';document.body.appendChild(d);if(!keep)setTimeout(()=>d.remove(),3200);return d}
 const tm=t=>new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 let me; try{me=JSON.parse(localStorage.getItem('pm'))}catch(e){} me=me||{key:crypto.randomUUID(),handle:''};
 const saveMe=()=>{try{localStorage.setItem('pm',JSON.stringify(me))}catch(e){}};saveMe();
@@ -91,7 +91,11 @@ let adm=''; try{adm=localStorage.getItem('adm')||''}catch(e){}
 let W=[],C=[],L=[],E=[],S=[],P=[],PR=[],D=[],G=[],EV=[],MP={entries:[],diary:[]},v='home',vid=null,cur=new Date(),sel=iso(cur),md=false,flash='',tt;
 const mine=r=>adm||(me.kh&&r.owner_key===me.kh);
 const prof=h=>PR.find(p=>p.id===String(h||'').toLowerCase());
-const av=(h,c='')=>{const p=prof(h);return p&&url(p.avatar)?`<img class="av ${c}" src="${url(p.avatar)}" alt="">`:`<div class="av ${c}">${esc((h||'?')[0].toUpperCase())}</div>`};
+const av=(h,c='')=>{const p=prof(h);let u=p?.avatar;if(!url(u)){const l=L.find(x=>x.handle.toLowerCase()===String(h||'').toLowerCase()),ch=l&&C.find(x=>x.id===l.char_id);u=ch?.img}return url(u)?`<img class="av ${c}" src="${url(u)}" alt="">`:`<div class="av ${c}">${esc((h||'?')[0].toUpperCase())}</div>`};
+const CHANGELOG=[
+['2026-12-18',['저장·삭제·등록 등 모든 동작에 알림창 추가 (처리 중 / 완료 / 오류)','관리자: 작품 페이지에서 X 아이디 없이 캐릭터를 미리 추가할 수 있어요 (여러 명을 한 번에도 가능)','캐릭터 등록과 봇 프로필이 자동으로 함께 만들어져요','프로필 사진이 없으면 담당 캐릭터 이미지가 대신 보여요','달력에서 봇마다 포인트 컬러로 구분돼요 (안 정하면 회색)','이용 안내서 맨 위에 PC 이용 권장 안내 추가']],
+['2026-12-17',['PRECURE ALL STARS 오픈 🎉 달력, 프리큐어 도감, 봇 목록, 다이어리, 공지·이벤트, 스티커, 내 정보']]];
+async function ensureProfile(h){const p=prof(h);try{await sb.rpc('save_profile',{p_key:me.key,p_handle:h,p_avatar:'',p_bio:p?.bio||'',p_color:p?.color||null})}catch(e){}}
 async function hashKey(){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(me.key));me.kh=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}}
 
 async function reload(){
@@ -140,6 +144,7 @@ function work(){
   ${cs.length?'<h3 class="sec">출연 캐릭터와 봇</h3>':''}<div class="msg">${esc(flash)}</div>
   <div class="grid">${cs.map(c=>`<div class="card">${url(c.img)?`<img class="ch" src="${url(c.img)}" alt="">`:''}<h3>${esc(c.name)}</h3><div>${xl(c)}</div><div class="row" style="margin-top:6px"><input class="lk" data-c="${esc(c.id)}" placeholder="내 X 아이디"><button class="b x" data-a="addid" data-id="${esc(c.id)}">추가</button></div>${mine(c)?`<button class="b o x" style="margin-top:6px" data-a="del" data-t="characters" data-id="${esc(c.id)}">캐릭터 삭제</button>`:''}</div>`).join('')}</div>
   ${adm?`<p style="text-align:right"><button class="b o x" data-a="del" data-t="works" data-id="${esc(w.id)}">작품 삭제 (관리자)</button></p>`:''}</div>
+  ${adm?`<div class="box" style="border:2px dashed var(--pink)"><h3>캐릭터 미리 추가 (관리자)</h3><p class="sm">X 아이디 없이 캐릭터만 만들어 두면, 유저들이 아래 「내 봇 등록하기」에서 골라 쓸 수 있어요.</p><input id="acn" placeholder="캐릭터 이름"><label class="sm">이미지 (선택) <input id="aci" type="file" accept="image/*"></label><button class="b" data-a="addchar">캐릭터 추가</button><p class="sm" style="margin-top:14px">여러 명을 한 번에 (한 줄에 한 명, 이미지 없이)</p><textarea id="acb" rows="4" placeholder="캐릭터 이름을 한 줄에 하나씩&#10;큐어 ○○&#10;큐어 △△"></textarea><button class="b o" data-a="bulkchar">한꺼번에 추가</button></div>`:''}
   <div class="box"><h3>내 봇 등록하기</h3><p class="sm">담당 캐릭터를 고르거나 새로 적고, X 아이디를 입력하면 바로 등록돼요.</p>
   <select id="rc"><option value="">새 캐릭터 이름 직접 입력</option>${cs.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><input id="rn" placeholder="새 캐릭터 이름 (위에서 직접 입력을 고른 경우)"><input id="rx" placeholder="내 X 아이디"><label class="sm">캐릭터 이미지 (새 캐릭터일 때, 선택) <input id="ri" type="file" accept="image/*"></label><button class="b" data-a="reg">등록하기</button></div>`;
 }
@@ -170,12 +175,13 @@ function ev(){
   const row=e=>`<div class="ent" id="e${e.id}"><div style="flex:1">${e.pin?'<span class="chip" style="display:inline-block;background:var(--lemon)">고정</span> ':''}<b>${esc(e.title)}</b> <span class="sm">${esc(e.date||tm(e.created_at))}${e.host?' · 주최 @'+esc(e.host):''}</span><div style="white-space:pre-wrap">${lk(e.body)}</div>${/^https:\/\//.test(e.link||'')?`<a href="${esc(e.link)}" target="_blank" rel="noopener" style="color:var(--rose)">관련 링크</a>`:''}</div>${adm?`<button class="b x" data-a="pin" data-id="${e.id}" data-p="${e.pin?1:0}">${e.pin?'고정 해제':'고정'}</button>`:''}${mine(e)?`<button class="b x" data-a="del" data-t="events" data-id="${e.id}">삭제</button>`:''}</div>`;
   const N=EV.filter(e=>e.kind!=='event').sort(so),V=EV.filter(e=>e.kind==='event').sort(so);
   $('#M').innerHTML=`<div class="box"><h2>공지사항</h2>${adm?`<div style="margin:10px 0 14px;padding:12px;border:1.5px dashed var(--line);border-radius:14px"><h3>공지 작성 (관리자)</h3><input id="nt" placeholder="제목"><input id="nd" placeholder="날짜 (선택)"><textarea id="nb" rows="4" placeholder="내용"></textarea><input id="nl" placeholder="관련 링크 (https://...)"><label class="sm"><input type="checkbox" id="np"> 상단 고정</label> <button class="b" data-a="addnotice">공지 등록</button></div>`:''}${N.map(row).join('')||'<p class="sm">등록된 공지가 없어요.</p>'}</div>
+  <div class="box"><h2>📝 업데이트 내역</h2>${CHANGELOG.map(([d,l])=>`<div style="margin-bottom:10px"><b>${d}</b><ul style="margin:4px 0 0 18px;padding:0">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
   <div class="box"><h2>이벤트</h2><p class="sm">합작, 교류, 기념일처럼 함께하고 싶은 일을 누구나 올릴 수 있어요.</p>
   <div style="margin:10px 0 14px;padding:12px;border:1.5px dashed var(--line);border-radius:14px"><h3>이벤트 올리기</h3><input id="et" placeholder="제목"><input id="ed" placeholder="진행 날짜 (예: 2027-02-01 ~ 02-14)"><textarea id="eb2" rows="3" placeholder="내용 · 참여 방법"></textarea><input id="el" placeholder="관련 링크 (https://...)"><input id="eh" placeholder="주최 봇 아이디 (@ 제외)" value="${esc(me.handle)}"><button class="b" data-a="addev">이벤트 등록</button><div class="msg">${esc(flash)}</div></div>
   ${V.map(row).join('')||'<p class="sm">아직 올라온 이벤트가 없어요. 첫 이벤트를 열어 보세요!</p>'}</div>`;
 }
 const GUIDE="안녕하세요! 🌸 PRECURE ALL STARS에 오신 걸 환영해요.\n여기는 프리큐어 수동봇 운영자들이 모여서 일정도 나누고, 다이어리도 꾸미고, 서로 놀러 다니는 작은 공간이에요.\n✅ 로그인도, 가입도 없어요! 링크만 열면 바로 쓸 수 있어요.\n\n━━━━━━━━━━━━━━\n🚀 제일 먼저 이것만 하세요 (1분이면 끝!)\n1️⃣ 위쪽 메뉴의 「내 정보」를 눌러요.\n2️⃣ 내 봇의 X 아이디를 적고(@는 빼고!) 「저장」을 눌러요.\n3️⃣ 같은 화면 아래 「내가 맡은 캐릭터」에서 작품과 캐릭터를 고르고 「캐릭터 추가」를 눌러요. (여러 명 맡았다면 계속 추가!)\n끝! 이제 「봇 목록」에 내가 나와요 🎉\n(내 캐릭터가 목록에 없으면 「새 캐릭터 이름 직접 입력」을 골라서 이름을 적으면 돼요)\n\n━━━━━━━━━━━━━━\n📅 달력\n• 날짜를 누르면 그날 사람들이 남긴 기록이 쭉 나와요. 누가 몇 시에 썼는지도 보여요 👀\n• 같은 창에서 내 기록도 바로 남길 수 있어요. 아이디를 적고, 글을 쓰고, 「기록하기」!\n• 「나만 보기」에 체크하면 나만 볼 수 있어요 🔒\n• 스티커를 붙이면 다꾸처럼 날짜 칸이 꾸며져요 ✨\n\n🌈 프리큐어\n• 역대 프리큐어 작품이 모여 있어요. 로고를 누르면 그 작품의 캐릭터들이 나와요.\n• 캐릭터 카드에는 그 캐릭터를 맡은 봇들의 X 아이디가 있어요. 아이디를 누르면 바로 X로 이동해요 🐦\n• 카드 아래 칸에 내 아이디를 적고 「추가」를 누르면 내 아이디도 올라가요.\n• 한 사람이 캐릭터를 여러 명 맡아도 괜찮아요. 캐릭터마다 등록하면 돼요 👯\n\n🤖 봇 목록\n• 등록된 봇들이 모여 있어요. 아이디로 검색할 수 있어요 🔍\n• 봇을 누르면 그 봇의 미니홈피로 들어가요. 프로필, 방명록, 공개 다이어리가 있어요 🏠\n• 방명록에 응원 한마디 남겨 보세요 💌\n\n📔 다이어리\n• 오늘 있었던 일, 봇 운영 이야기를 적는 곳이에요.\n• 공개로 쓰면 내 미니홈피에도 나오고, 「나만 보기」로 쓰면 나만 볼 수 있어요 🔒\n\n📣 공지·이벤트\n• 공지사항은 운영자만 써요.\n• 이벤트(합작, 교류, 기념일 등)는 누구나 올릴 수 있어요! 제목, 날짜, 내용을 적어서 같이 놀 사람을 모아 보세요 🎊\n\n🎀 스티커\n• 투명 배경 PNG 그림을 올려서 나만의 스티커를 만들어요.\n• 「모두와 공유」를 켜면 다른 사람도 쓸 수 있어요 🎁\n• 올린 스티커는 달력에서 날짜를 누르고 「스티커 붙이기」로 붙여요. 크기와 기울기도 바꿀 수 있어요.\n\n👤 내 정보\n• 프로필 사진, 자기소개, 나만의 색깔을 정할 수 있어요 🎨\n• ⚠️ 「내 복구 코드」를 꼭 복사해서 메모해 두세요!\n  인터넷 사용 기록을 지우면 내 글을 지울 수 있는 열쇠와 「나만 보기」 글이 안 보이게 돼요. 그때 복구 코드를 붙여넣으면 다시 돌아와요 🔑 (남에게 알려 주면 안 돼요!)\n\n━━━━━━━━━━━━━━\n💡 알아 두면 좋아요\n• 쓴 글은 인터넷 기록을 지워도 사라지지 않아요 (서버에 저장돼요) 💾\n• 내가 쓴 글은 내 컴퓨터(휴대폰)에서만 지울 수 있어요. 잘못 올라온 글은 운영자에게 알려 주세요 🙏\n• 음악이 듣고 싶으면 맨 위 오른쪽 「♪ 재생」을 눌러요 🎵\n• 서로 예의를 지키면서 즐겁게 놀아요 💕\n• 사용하면서 불편한 점은 https://asked.kr/reminiscence162 로 문의 부탁드려요 💌";
-function gv(){$('#M').innerHTML=`<div class="box"><h2>📖 처음 오셨나요? 이용 안내서</h2><div style="white-space:pre-wrap;margin-top:12px">${lk(GUIDE)}</div><p style="text-align:center;margin-top:18px"><button class="b" data-a="go" data-v="home">💖 사용하러 가기</button></p></div>`}
+function gv(){$('#M').innerHTML=`<div class="box"><h2>📖 처음 오셨나요? 이용 안내서</h2><p style="font-size:21px;font-weight:700;color:var(--rose);margin:10px 0 0">💻 PC로 이용하시는 것을 권장해요!</p><div style="white-space:pre-wrap;margin-top:12px">${lk(GUIDE)}</div><p style="text-align:center;margin-top:18px"><button class="b" data-a="go" data-v="home">💖 사용하러 가기</button></p></div>`}
 function mepage(){
   const p=prof(me.handle);
   $('#M').innerHTML=`<div class="box"><h2>내 정보</h2><p class="sm">봇 아이디를 정하고 프로필을 꾸며 보세요. 아이디는 먼저 등록한 사람이 가져요.</p>
@@ -200,7 +206,7 @@ async function up(f){if(!f)return '';const ext=(f.name.split('.').pop()||'png').
   const {error}=await sb.storage.from('img').upload(p,f,{contentType:f.type});if(error)throw error;return sb.storage.from('img').getPublicUrl(p).data.publicUrl}
 const hand=()=>{const h=xid($('#hh')?.value||me.handle);if(!/^\w{1,15}$/.test(h))throw new Error('봇 아이디는 영문, 숫자, 밑줄(_) 15자 이내로 입력해 주세요.');me.handle=h;saveMe();return h};
 const must=r=>{if(r.error)throw r.error;return r};
-async function run(f){let ok=false;try{flash='';await f();ok=true}catch(x){flash=x.message||String(x);toast(flash,true)}if(ok)toast(OK[curA]||'완료!');await reload()}
+async function run(f){let ok=false;const lt=toast('처리 중이에요… ⏳',false,true);try{flash='';await f();ok=true}catch(x){flash=x.message||String(x);toast(flash,true)}lt.remove();if(ok)toast(OK[curA]||'완료!');await reload()}
 document.addEventListener('click',async e=>{
   if(e.target.id==='mus'){const a=$('#bgm'),b=e.target;if(a.paused){a.volume=.5;a.play().then(()=>b.textContent='♪ 끄기').catch(()=>b.textContent='♪ 재생 실패')}else{a.pause();b.textContent='♪ 재생'}return}
   const w=e.target.closest('[data-w]');if(w)return go('work',w.dataset.w);
@@ -208,18 +214,20 @@ document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-a]');if(!t||(t.dataset.a==='close'&&e.target!==t))return;const d=t.dataset;
   curA=d.a;switch(d.a){
    case 'go':return go(d.v);
+   case 'addchar':return run(async()=>{const n=$('#acn').value.trim();if(!n)throw new Error('캐릭터 이름을 적어 주세요.');if(C.some(c=>c.work_id===vid&&c.name.replace(/\s/g,'')===n.replace(/\s/g,'')))throw new Error('이미 같은 이름의 캐릭터가 있어요.');must(await sb.from('characters').insert({id:crypto.randomUUID(),work_id:vid,name:n,img:await up($('#aci').files[0])||null,owner_key:me.key}))});
+   case 'bulkchar':return run(async()=>{const ns=$('#acb').value.split('\n').map(x=>x.trim()).filter(Boolean).filter(n=>!C.some(c=>c.work_id===vid&&c.name.replace(/\s/g,'')===n.replace(/\s/g,'')));if(!ns.length)throw new Error('추가할 새 이름이 없어요. 한 줄에 한 명씩 적어 주세요.');must(await sb.from('characters').insert(ns.map(n=>({id:crypto.randomUUID(),work_id:vid,name:n,owner_key:me.key}))))});
    case 'mylink':return run(async()=>{const h=xid($('#mh')?.value||me.handle);if(!/^\w{1,15}$/.test(h))throw new Error('먼저 위에 봇 아이디를 적고 저장해 주세요.');const w=$('#mw').value;if(!w)throw new Error('작품을 골라 주세요.');let cid=$('#mc2').value;
      if(!cid){const n=$('#mn').value.trim();if(!n)throw new Error('캐릭터를 고르거나 새 이름을 입력해 주세요.');const ex=C.find(c=>c.work_id===w&&c.name.replace(/\s/g,'')===n.replace(/\s/g,''));if(ex)cid=ex.id;else{cid=crypto.randomUUID();must(await sb.from('characters').insert({id:cid,work_id:w,name:n,img:await up($('#mi').files[0])||null,owner_key:me.key}))}}
      if(L.some(l=>l.char_id===cid&&l.handle.toLowerCase()===h.toLowerCase()))throw new Error('이미 등록되어 있어요.');
-     must(await sb.from('links').insert({char_id:cid,handle:h,owner_key:me.key}));me.handle=h;saveMe()});
+     if(!h)return;if(L.some(l=>l.char_id===cid&&l.handle.toLowerCase()===h.toLowerCase()))throw new Error('이미 등록되어 있어요.');must(await sb.from('links').insert({char_id:cid,handle:h,owner_key:me.key}));me.handle=h;saveMe();await ensureProfile(h)});
    case 'gate':{try{sessionStorage.setItem('seen','1')}catch(x){}$('#gate').style.display='none';const a=$('#bgm');a.volume=.5;a.play().then(()=>{$('#mus').textContent='♪ 끄기'}).catch(()=>{});return go(d.v)}
    case 'bot':return go('bot',d.id);
    case 'gpost':return run(async()=>{const h=hand(),b=$('#gb').value.trim();if(!b)return;must(await sb.from('guestbook').insert({host:d.id,handle:h,body:b,owner_key:me.key}))});
    case 'dpost':return run(async()=>{const h=hand(),b=$('#dbody').value.trim();if(!b)return;must(await sb.from('diary').insert({handle:h,body:b,is_private:$('#dp').checked,owner_key:me.key}))});
    case 'saveprof':return run(async()=>{const h=xid($('#mh').value);if(!/^\w{1,15}$/.test(h))throw new Error('봇 아이디는 영문, 숫자, 밑줄(_) 15자 이내로 입력해 주세요.');
      must(await sb.rpc('save_profile',{p_key:me.key,p_handle:h,p_avatar:await up($('#mf').files[0]),p_bio:$('#mb').value,p_color:$('#mc').value}));me.handle=h;saveMe();flash='저장했어요! 아래에서 담당 캐릭터를 추가하면 프리큐어 목록에도 나와요 🌸'});
-   case 'copykey':try{await navigator.clipboard.writeText(me.key);flash='복사했어요!'}catch(x){flash='복사가 안 되면 직접 선택해서 복사해 주세요.'}return render();
-   case 'restore':{const k=$('#kr').value.trim();if(!/^[0-9a-f-]{36}$/i.test(k)){flash='복구 코드 형식이 달라요.';return render()}me.key=k;saveMe();await hashKey();await reload();flash='복구했어요! 아이디는 내 정보에서 다시 적어 주세요.';return render()}
+   case 'copykey':try{await navigator.clipboard.writeText(me.key);flash='복사했어요!';toast('복사했어요! 🔑')}catch(x){flash='복사가 안 되면 직접 선택해서 복사해 주세요.'}return render();
+   case 'restore':{const k=$('#kr').value.trim();if(!/^[0-9a-f-]{36}$/i.test(k)){flash='복구 코드 형식이 달라요.';return render()}me.key=k;saveMe();await hashKey();await reload();flash='복구했어요! 아이디는 내 정보에서 다시 적어 주세요.';toast('복구했어요! 🔑');return render()}
    case 'addev':return run(async()=>{const t=$('#et').value.trim();if(!t)throw new Error('제목을 넣어 주세요.');must(await sb.from('events').insert({kind:'event',title:t,body:$('#eb2').value,date:$('#ed').value,link:$('#el').value,host:xid($('#eh').value)||me.handle,owner_key:me.key}))});
    case 'addnotice':return run(async()=>{const t=$('#nt').value.trim();if(!t)throw new Error('제목을 넣어 주세요.');must(await sb.rpc('admin_add_event',{p_adm:adm,p_kind:'notice',p_title:t,p_body:$('#nb').value,p_date:$('#nd').value,p_link:$('#nl').value,p_pin:$('#np').checked,p_host:''}))});
    case 'pin':return run(async()=>must(await sb.rpc('admin_pin_event',{p_adm:adm,p_id:+d.id,p_pin:d.p!=='1'})));
@@ -231,10 +239,10 @@ document.addEventListener('click',async e=>{
    case 'place':return run(async()=>{const s=S.find(x=>x.id==$('#sk').value);must(await sb.from('placed').insert({day:sel,img:s.img,size:+$('#ss').value,rot:+$('#sr').value,handle:me.handle,owner_key:me.key}))});
    case 'upl':return run(async()=>{const n=$('#sn').value.trim(),img=await up($('#sf').files[0]);if(!n||!img)throw new Error('이름과 이미지 파일을 모두 넣어 주세요.');must(await sb.from('stickers').insert({name:n,img,handle:me.handle,shared:$('#sh').checked,owner_key:me.key}))});
    case 'addid':return run(async()=>{const h=xid(document.querySelector('.lk[data-c="'+d.id+'"]').value);if(!/^\w{1,15}$/.test(h))throw new Error('X 아이디는 영문, 숫자, 밑줄(_) 15자 이내로 입력해 주세요.');must(await sb.from('links').insert({char_id:d.id,handle:h,owner_key:me.key}))});
-   case 'reg':return run(async()=>{const h=xid($('#rx').value);if(!/^\w{1,15}$/.test(h))throw new Error('X 아이디는 영문, 숫자, 밑줄(_) 15자 이내로 입력해 주세요.');let cid=$('#rc').value;
+   case 'reg':return run(async()=>{const h=xid($('#rx').value);let cid=$('#rc').value;if(!/^\w{1,15}$/.test(h)&&!(adm&&!h&&!cid))throw new Error('X 아이디는 영문, 숫자, 밑줄(_) 15자 이내로 입력해 주세요.');
      if(!cid){const n=$('#rn').value.trim();if(!n)throw new Error('캐릭터를 고르거나 새 이름을 입력해 주세요.');const ex=C.find(c=>c.work_id===vid&&c.name.replace(/\s/g,'')===n.replace(/\s/g,''));
        if(ex)cid=ex.id;else{cid=crypto.randomUUID();must(await sb.from('characters').insert({id:cid,work_id:vid,name:n,img:await up($('#ri').files[0])||null,owner_key:me.key}))}}
-     must(await sb.from('links').insert({char_id:cid,handle:h,owner_key:me.key}));me.handle=h;saveMe()});
+     if(!h)return;if(L.some(l=>l.char_id===cid&&l.handle.toLowerCase()===h.toLowerCase()))throw new Error('이미 등록되어 있어요.');must(await sb.from('links').insert({char_id:cid,handle:h,owner_key:me.key}));me.handle=h;saveMe();await ensureProfile(h)});
    case 'addwork':return run(async()=>{const i=$('#wi').value.trim(),y=+$('#wy').value||0;if(!/^\w+$/.test(i)||!$('#wt').value.trim())throw new Error('작품 코드와 작품명을 넣어 주세요.');
      must(await sb.rpc('admin_set_work',{p_adm:adm,p_id:i,p_title:$('#wt').value.trim(),p_year:y,p_logo:await up($('#wf').files[0]),p_catch:$('#wc').value}))});
   }
