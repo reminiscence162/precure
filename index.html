@@ -62,7 +62,7 @@ footer{text-align:center;padding:10px 0 40px}footer a{color:var(--sub);font-size
 <div class="opt"><span>사용할 줄 알아요!</span><button class="b" data-a="gate" data-v="home">💖 사용하러 가기</button></div></div>
 <header><span class="logo">✿ PRECURE ALL STARS</span>
 <nav><button data-a="go" data-v="home">달력</button><button data-a="go" data-v="works">프리큐어</button><button data-a="go" data-v="bots">봇 목록</button><button data-a="go" data-v="diary">다이어리</button><button data-a="go" data-v="ev">공지·이벤트</button><button data-a="go" data-v="stk">스티커</button><button data-a="go" data-v="me">내 정보</button></nav>
-<button class="b o" id="mus">♪ 재생</button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio></header>
+<span id="admb" class="sm" style="color:var(--rose);font-weight:700"></span><button class="b o" id="mus">♪ 재생</button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio></header>
 <main id="M"><div class="box">불러오는 중…</div></main>
 <footer><a href="#" data-a="go" data-v="guide">이용 가이드</a> · <a href="https://asked.kr/reminiscence162" target="_blank" rel="noopener">문의하기</a> · <a href="#" data-a="adm">관리자</a></footer>
 <script>
@@ -98,7 +98,7 @@ async function reload(){
 }
 function render(){
   const a=document.activeElement; if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('#M').contains(a))return;
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===({work:'works',bot:'bots'}[v]||v)));
+  $('#admb').textContent=adm?'관리자 모드':'';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===({work:'works',bot:'bots'}[v]||v)));
   ({home,works,work,bots,stk,bot,diary,ev,me:mepage,guide:gv}[v]||home)();
 }
 const go=(x,i)=>{v=x;vid=i||null;md=false;flash='';render();scrollTo(0,0)};
@@ -150,7 +150,7 @@ function bot(){
   const gb=G.filter(g=>g.host===k),dy=D.filter(d=>d.handle.toLowerCase()===k),own=me.handle.toLowerCase()===k;
   $('#M').innerHTML=`<div class="box" style="border-top:6px solid ${okc(p?.color)}"><button class="b o x" data-a="go" data-v="bots">← 봇 목록</button>
   <div class="row" style="justify-content:flex-start;gap:16px;margin-top:12px">${av(h,'big')}<div><h2>@${esc(h)}</h2><a href="https://x.com/${esc(h)}" target="_blank" rel="noopener" style="color:var(--rose)">X 프로필 열기</a></div></div>
-  <p>${esc(p?.bio)}</p>${cs.length?`<div class="sm">담당: ${cs.map(c=>esc(c.name)+' ('+esc(W.find(w=>w.id===c.work_id)?.title)+')').join(' / ')}</div>`:''}${own?'<p><button class="b o x" data-a="go" data-v="me">프로필 꾸미기</button></p>':''}</div>
+  <p>${esc(p?.bio)}</p>${L.filter(l=>l.handle.toLowerCase()===k).map(l=>{const c=C.find(x=>x.id===l.char_id);return c?`<span class="chip" style="display:inline-block;margin:2px 6px 2px 0;padding:2px 10px">${esc(c.name)} (${esc(W.find(w=>w.id===c.work_id)?.title)}) ${mine(l)?`<button class="b x" data-a="del" data-t="links" data-id="${l.id}">×</button>`:''}</span>`:''}).join('')}${own?'<p><button class="b o x" data-a="go" data-v="me">프로필 꾸미기</button></p>':''}${adm&&p?`<p><button class="b o x" data-a="del" data-t="profiles" data-id="${esc(k)}">프로필 삭제 (관리자)</button></p>`:''}</div>
   <div class="box"><h3>방명록</h3>${gb.map(g=>`<div class="ent">${av(g.handle)}<div style="flex:1"><b>@${esc(g.handle)}</b> <span class="sm">${esc(tm(g.created_at))}</span><div>${esc(g.body)}</div></div>${mine(g)||(p&&me.kh&&p.owner_key===me.kh)?`<button class="b x" data-a="del" data-t="guestbook" data-id="${g.id}">삭제</button>`:''}</div>`).join('')||'<p class="sm">첫 방명록을 남겨 보세요.</p>'}
   <input id="hh" placeholder="내 봇 아이디 (@ 제외)" value="${esc(me.handle)}"><textarea id="gb" rows="2" placeholder="방명록 남기기"></textarea><button class="b" data-a="gpost" data-id="${esc(k)}">남기기</button><div class="msg">${esc(flash)}</div></div>
   <div class="box"><h3>공개 다이어리</h3>${dy.map(d=>`<div class="ent"><div style="flex:1"><span class="sm">${esc(tm(d.created_at))}</span><div>${esc(d.body)}</div></div></div>`).join('')||'<p class="sm">아직 공개한 일기가 없어요.</p>'}</div>`;
