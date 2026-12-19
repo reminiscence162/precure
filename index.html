@@ -66,8 +66,54 @@ button.b.o{background:none;color:var(--rose)}button.b.x{padding:0 11px;font-size
 @keyframes rise{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(max-width:760px){.cdb{flex-direction:column-reverse;text-align:center;padding:16px}.cdb img.art{max-width:70%}.cdb .cdn{font-size:24px}.cdb .lg{margin:6px auto}}
+/* ===== 레이아웃 개선 (PC+모바일) ===== */
+.wt{font-weight:700;font-size:14px;line-height:1.3}
+.d{height:96px;min-height:0}
+.d .stk{display:flex;gap:2px;height:24px;overflow:hidden;margin:1px 0}
+.d .stk img{height:22px;width:auto;max-width:32px;object-fit:contain;margin:0}
+.d .chip{background:color-mix(in srgb,var(--c,#b5adb3) 35%,transparent);border-left:4px solid var(--c,#b5adb3)}
+.bw{border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card)}
+.bw summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none;font-weight:700}
+.bw summary::-webkit-details-marker{display:none}
+.bw summary img{height:30px;width:76px;object-fit:contain}
+.bw summary em{margin-left:auto;font-style:normal;font-weight:400;color:var(--sub);font-size:13px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;padding:6px 12px 12px}
+.brow{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.brow .bi{min-width:0}.brow .bi b,.brow .bi .sm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srw{display:flex;align-items:center;gap:6px}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;flex:1;min-width:0}
+.sc{padding:8px}.sc img.ch{height:90px;max-height:90px;width:100%}.sc .sn{font-weight:700;font-size:14px}
+.sa{display:none}.sw{display:none}
+.more{display:grid;gap:10px;margin-top:10px}
+.mr{background:none;color:var(--rose);border:2px solid var(--rose);border-radius:999px;font-weight:700;font-size:16px;padding:14px;text-decoration:none;display:block;text-align:center;font-family:inherit;cursor:pointer}
+#bnav{display:none}
+@media(max-width:760px){
+ header{padding:8px 12px;gap:6px}header nav{display:none}
+ .logo{font-size:20px;margin-right:auto}#mus{padding:2px 10px;font-size:13px}
+ #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ #bnav button{flex:1;background:none;border:0;color:var(--sub);font-family:inherit;font-weight:700;font-size:13px;padding:9px 2px;border-radius:12px}
+ #bnav button.on{color:var(--rose);background:rgba(217,79,127,.12)}
+ main{padding:0 10px 84px;margin:12px auto}footer{padding-bottom:84px}
+ .box{padding:14px;border-radius:16px;margin-bottom:12px}
+ h2{font-size:21px}h3{font-size:17px}.toast{bottom:84px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .wg{grid-template-columns:repeat(3,1fr);gap:8px}
+ .card[data-w]{padding:8px 4px;gap:4px}.card[data-w] img{height:54px}.card[data-w] .wt{font-size:11px;min-height:28px}.card[data-w] .sm{font-size:10px}
+ .card img.ch{max-height:130px}
+ .hint{display:none}
+ .cal{gap:3px}.d{height:66px;padding:2px 3px;border-radius:8px;border-width:1.5px}.d b{font-size:12px}
+ .d .stk{height:17px}.d .stk img{height:15px;max-width:20px}
+ .d .chip{display:inline-block;width:9px;height:9px;padding:0;margin:1px 1px 0;border:0;border-radius:50%;background:var(--c,#b5adb3);font-size:0}
+ .cdb{flex-direction:row;text-align:left;padding:12px 14px;gap:8px;margin-bottom:12px}
+ .cdb img.art{max-height:120px;max-width:38%}.cdb .cdn{font-size:17px}.cdb .lg{height:30px;margin:4px 0}.cdb .cdk{font-size:13px}
+ .ov{padding:0;align-items:stretch}.md{width:100%;min-height:100%;border-radius:0}
+ .bgrid{grid-template-columns:1fr}
+ .sg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:4px 2px}
+ .sc{flex:0 0 40%;scroll-snap-align:start}.sa{display:inline-block}.sw{display:inline}
+}
+.ent>.b,.ent>button{align-self:flex-start}
 footer{text-align:center;padding:10px 0 40px}footer a{color:var(--sub);font-size:13px}
-@media(max-width:760px){nav{order:3;flex:1 0 100%;justify-content:flex-start}.d{min-height:56px}.chip{display:none}}
+@media(max-width:760px){nav{order:3;flex:1 0 100%;justify-content:flex-start}.d{min-height:0}}
 </style></head><body>
 <div id="gate"><img src="logo.png" alt="PRECURE">
 <div class="opt"><span>처음 오셨나요?</span><button class="b" data-a="gate" data-v="guide">📖 이용 방법 보기</button></div>
@@ -76,6 +122,7 @@ footer{text-align:center;padding:10px 0 40px}footer a{color:var(--sub);font-size
 <nav><button data-a="go" data-v="home">달력</button><button data-a="go" data-v="works">프리큐어</button><button data-a="go" data-v="bots">봇 목록</button><button data-a="go" data-v="diary">다이어리</button><button data-a="go" data-v="ev">공지·이벤트</button><button data-a="go" data-v="stk">스티커</button><button data-a="go" data-v="me">내 정보</button></nav>
 <span id="admb" class="sm" style="color:var(--rose);font-weight:700"></span><button class="b o" id="mus">♪ 재생</button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio></header>
 <main id="M"><div class="box">불러오는 중…</div></main>
+<div id="bnav"><button data-a="go" data-v="home">달력</button><button data-a="go" data-v="works">프리큐어</button><button data-a="go" data-v="bots">봇 목록</button><button data-a="go" data-v="diary">다이어리</button><button data-a="go" data-v="more">더보기</button></div>
 <footer><a href="#" data-a="go" data-v="guide">이용 가이드</a> · <a href="https://asked.kr/reminiscence162" target="_blank" rel="noopener">문의하기</a> · <a href="#" data-a="adm">관리자</a></footer>
 <script>
 /* ================= ★ 여기에 Supabase 값 2개를 붙여넣으세요 ★ =================
@@ -104,7 +151,7 @@ const mine=r=>adm||(me.kh&&r.owner_key===me.kh);
 const prof=h=>PR.find(p=>p.id===String(h||'').toLowerCase());
 const av=(h,c='')=>{const p=prof(h);let u=p?.avatar;if(!url(u)){const l=L.find(x=>x.handle.toLowerCase()===String(h||'').toLowerCase()),ch=l&&C.find(x=>x.id===l.char_id);u=ch?.img}return url(u)?`<img class="av ${c}" src="${url(u)}" alt="">`:`<div class="av ${c}">${esc((h||'?')[0].toUpperCase())}</div>`};
 const CHANGELOG=[
-['2026-12-18',['저장·삭제·등록 등 모든 동작에 알림창 추가 (처리 중 / 완료 / 오류)','관리자: 작품 페이지에서 X 아이디 없이 캐릭터를 미리 추가할 수 있어요 (여러 명을 한 번에도 가능)','캐릭터 등록과 봇 프로필이 자동으로 함께 만들어져요','프로필 사진이 없으면 담당 캐릭터 이미지가 대신 보여요','달력에서 봇마다 포인트 컬러로 구분돼요 (안 정하면 회색)','이용 안내서 맨 위에 PC 이용 권장 안내 추가','메인 화면 맨 위에 방영 카운트다운 추가 (명탐정 프리큐어 종영 / 펀타직 프리큐어 첫 방송)','삭제 버튼이 이상한 글씨로 바뀌던 오류 수정','내 봇 페이지에서 사진·소개·색을 바로 수정할 수 있어요 (내 정보에서도 내 봇 목록 확인)','스티커에 올린 사람의 아이디가 표시되던 것을 없앴어요 (공유 스티커는 익명으로 보여요)']],
+['2026-12-18',['저장·삭제·등록 등 모든 동작에 알림창 추가 (처리 중 / 완료 / 오류)','관리자: 작품 페이지에서 X 아이디 없이 캐릭터를 미리 추가할 수 있어요 (여러 명을 한 번에도 가능)','캐릭터 등록과 봇 프로필이 자동으로 함께 만들어져요','프로필 사진이 없으면 담당 캐릭터 이미지가 대신 보여요','달력에서 봇마다 포인트 컬러로 구분돼요 (안 정하면 회색)','이용 안내서 맨 위에 PC 이용 권장 안내 추가','메인 화면 맨 위에 방영 카운트다운 추가 (명탐정 프리큐어 종영 / 펀타직 프리큐어 첫 방송)','삭제 버튼이 이상한 글씨로 바뀌던 오류 수정','내 봇 페이지에서 사진·소개·색을 바로 수정할 수 있어요 (내 정보에서도 내 봇 목록 확인)','스티커에 올린 사람의 아이디가 표시되던 것을 없앴어요 (공유 스티커는 익명으로 보여요)','모바일 화면 개편: 하단 메뉴, 한 줄에 3개 작품, 달력 칸 높이 고정, 스티커 옆으로 넘기기, 다이어리·방명록 더 보기','봇 목록을 작품별로 묶어서 볼 수 있어요 (PC·모바일 공통)','작품 로고 아래에 작품 이름 표시','관리자는 모든 봇의 프로필 사진·소개·색을 고칠 수 있어요','삭제 버튼이 세로로 길게 늘어나던 모양 수정']],
 ['2026-12-17',['PRECURE ALL STARS 오픈 🎉 달력, 프리큐어 도감, 봇 목록, 다이어리, 공지·이벤트, 스티커, 내 정보']]];
 async function ensureProfile(h){const p=prof(h);try{await sb.rpc('save_profile',{p_key:me.key,p_handle:h,p_avatar:'',p_bio:p?.bio||'',p_color:p?.color||null})}catch(e){}}
 let cdDone=false;
@@ -132,10 +179,10 @@ async function reload(){
 }
 function render(){
   const a=document.activeElement; if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('#M').contains(a))return;
-  $('#admb').textContent=adm?'관리자 모드':'';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===({work:'works',bot:'bots'}[v]||v)));
-  ({home,works,work,bots,stk,bot,diary,ev,me:mepage,guide:gv}[v]||home)();
+  $('#admb').textContent=adm?'관리자 모드':'';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===({work:'works',bot:'bots'}[v]||v)));document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===({work:'works',bot:'bots',ev:'more',stk:'more',me:'more',guide:'more'}[v]||v)));
+  ({home,works,work,bots,stk,bot,diary,ev,me:mepage,guide:gv,more}[v]||home)();
 }
-const go=(x,i)=>{v=x;vid=i||null;md=false;flash='';render();scrollTo(0,0)};
+const go=(x,i)=>{v=x;vid=i||null;md=false;flash='';dyN=8;gbN=6;render();scrollTo(0,0)};
 
 /* ---------- 달력 ---------- */
 function home(){
@@ -143,8 +190,8 @@ function home(){
   let c=['일','월','화','수','목','금','토'].map(d=>`<div class="h">${d}</div>`).join('');
   for(let i=0;i<new Date(y,m,1).getDay();i++)c+='<div></div>';
   for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const k=iso(new Date(y,m,n)),hs=[...new Set(E.filter(e=>e.day===k).map(e=>e.handle))];
-    c+=`<div class="d ${k===sel?'sel':''} ${k===iso(new Date())?'t':''}" data-day="${k}"><b>${n}</b> ${P.filter(p=>p.day===k).slice(0,3).map(p=>`<img src="${url(p.img)}" alt="" style="width:${Math.min(p.size,34)}px;transform:rotate(${+p.rot||0}deg)">`).join('')}${hs.slice(0,2).map(h=>`<span class="chip" style="background:color-mix(in srgb,${hc(h)} 35%,transparent);border-left:4px solid ${hc(h)}">@${esc(h)}</span>`).join('')}${hs.length>2?`<span class="sm">+${hs.length-2}</span>`:''}${MP.entries.some(e=>e.day===k)?'<span class="chip" style="background:var(--lemon)">나만 보기</span>':''}</div>`}
-  $('#M').innerHTML=`${cdb()}<div class="box"><div class="row"><button class="b o" data-a="mv" data-n="-1">◀</button><h2>${y}년 ${m+1}월</h2><button class="b o" data-a="mv" data-n="1">▶</button></div><p class="sm">날짜를 누르면 누가 무엇을 썼는지 볼 수 있어요.</p><div class="cal">${c}</div></div>`+(md?modal():'');
+    c+=`<div class="d ${k===sel?'sel':''} ${k===iso(new Date())?'t':''}" data-day="${k}"><b>${n}</b> <div class="stk">${P.filter(p=>p.day===k).slice(0,3).map(p=>`<img src="${url(p.img)}" alt="" style="transform:rotate(${+p.rot||0}deg)">`).join('')}</div>${hs.slice(0,2).map(h=>`<span class="chip" style="--c:${hc(h)}">@${esc(h)}</span>`).join('')}${hs.length>2?`<span class="sm">+${hs.length-2}</span>`:''}${MP.entries.some(e=>e.day===k)?'<span class="chip" style="--c:#e3c14c">나만 보기</span>':''}</div>`}
+  $('#M').innerHTML=`${cdb()}<div class="box"><div class="row"><button class="b o" data-a="mv" data-n="-1">◀</button><h2>${y}년 ${m+1}월</h2><button class="b o" data-a="mv" data-n="1">▶</button></div><p class="sm hint">날짜를 누르면 누가 무엇을 썼는지 볼 수 있어요.</p><div class="cal">${c}</div></div>`+(md?modal():'');
 }
 function modal(){
   const ds=[...E.filter(e=>e.day===sel),...MP.entries.filter(e=>e.day===sel)].sort((a,b)=>a.created_at<b.created_at?-1:1),ps=P.filter(p=>p.day===sel),ms=S.filter(s=>s.owner_key===me.kh||s.shared);
@@ -158,8 +205,8 @@ function modal(){
 
 /* ---------- 도감 ---------- */
 function works(){
-  $('#M').innerHTML=`<div class="box"><h2>역대 프리큐어</h2><div class="grid" style="margin-top:12px">${W.map(w=>{const cs=C.filter(c=>c.work_id===w.id);
-    return `<div class="card" data-w="${esc(w.id)}">${url(w.logo)?`<img src="${url(w.logo)}" alt="${esc(w.title)}">`:`<h3>${esc(w.title)}</h3>`}<div class="sm">캐릭터 ${cs.length} · 봇 ${new Set(L.filter(l=>cs.some(c=>c.id===l.char_id)).map(l=>l.handle.toLowerCase())).size}</div></div>`}).join('')}</div></div>
+  $('#M').innerHTML=`<div class="box"><h2>역대 프리큐어</h2><div class="grid wg" style="margin-top:12px">${W.map(w=>{const cs=C.filter(c=>c.work_id===w.id);
+    return `<div class="card" data-w="${esc(w.id)}">${url(w.logo)?`<img src="${url(w.logo)}" alt="${esc(w.title)}">`:''}<div class="wt">${esc(w.title)}</div><div class="sm">캐릭터 ${cs.length} · 봇 ${new Set(L.filter(l=>cs.some(c=>c.id===l.char_id)).map(l=>l.handle.toLowerCase())).size}</div></div>`}).join('')}</div></div>
   ${adm?`<div class="box"><h3>작품 추가·수정 (관리자)</h3><input id="wi" placeholder="작품 코드 (영문/숫자, 예: w25)"><input id="wt" placeholder="작품명"><input id="wy" type="number" placeholder="방영 연도"><input id="wc" placeholder="캐치프레이즈"><label class="sm">로고 <input id="wf" type="file" accept="image/*"></label><button class="b" data-a="addwork">저장</button><div class="msg">${esc(flash)}</div></div>`:''}`;
 }
 function xl(c){return L.filter(l=>l.char_id===c.id).map(l=>`<div><a href="https://x.com/${esc(l.handle)}" target="_blank" rel="noopener" style="color:var(--rose)">@${esc(l.handle)}</a>${mine(l)?` <button class="b x" data-a="del" data-t="links" data-id="${l.id}">×</button>`:''}</div>`).join('')||'<div class="sm">아직 아이디가 없어요</div>'}
@@ -175,10 +222,18 @@ function work(){
   <select id="rc"><option value="">새 캐릭터 이름 직접 입력</option>${cs.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><input id="rn" placeholder="새 캐릭터 이름 (위에서 직접 입력을 고른 경우)"><input id="rx" placeholder="내 X 아이디"><label class="sm">캐릭터 이미지 (새 캐릭터일 때, 선택) <input id="ri" type="file" accept="image/*"></label><button class="b" data-a="reg">등록하기</button></div>`;
 }
 function bots(){
-  const m={}; PR.forEach(p=>m[p.id]={h:p.handle,cs:[]}); L.forEach(l=>{const k=l.handle.toLowerCase();(m[k]=m[k]||{h:l.handle,cs:[]}).cs.push(C.find(c=>c.id===l.char_id))});
-  const draw=()=>{const q=$('#q').value.toLowerCase();$('#bl').innerHTML=Object.entries(m).filter(([k,b])=>b.h.toLowerCase().includes(q)).map(([k,b])=>`<div class="card" data-a="bot" data-id="${esc(k)}" style="cursor:pointer"><div style="display:flex;justify-content:center;margin-bottom:6px">${av(b.h)}</div><h3>@${esc(b.h)}</h3><div class="sm">${b.cs.filter(Boolean).map(c=>esc(c.name)+' · '+esc(W.find(w=>w.id===c.work_id)?.title)).join('<br>')||'&nbsp;'}</div></div>`).join('')||'<p class="sm">아직 등록된 봇이 없어요.</p>'};
-  $('#M').innerHTML=`<div class="box"><h2>봇 목록</h2><p class="sm">봇을 누르면 그 봇의 미니홈피로 이동해요.</p><input id="q" placeholder="봇 아이디 검색"><div class="grid" id="bl" style="margin-top:10px"></div></div>`;$('#q').oninput=draw;draw();
+  const by={},none={};
+  L.forEach(l=>{const c=C.find(x=>x.id===l.char_id);if(!c)return;const k=l.handle.toLowerCase(),o=(by[c.work_id]=by[c.work_id]||{});(o[k]=o[k]||{h:l.handle,k,cs:[]}).cs.push(c.name)});
+  PR.forEach(p=>{if(!L.some(l=>l.handle.toLowerCase()===p.id))none[p.id]={h:p.handle,k:p.id,cs:[]}});
+  const row=b=>`<div class="brow" data-a="bot" data-id="${esc(b.k)}">${av(b.h)}<div class="bi"><b>@${esc(b.h)}</b><div class="sm">${esc(b.cs.join(', '))||'&nbsp;'}</div></div></div>`;
+  const draw=()=>{const q=$('#q').value.toLowerCase().trim();const f=o=>Object.values(o||{}).filter(b=>b.h.toLowerCase().includes(q));let h='';
+    W.forEach(w=>{const l=f(by[w.id]);if(!l.length)return;h+=`<details class="bw" data-ow="${esc(w.id)}" ${q||openW.has(w.id)?'open':''}><summary>${url(w.logo)?`<img src="${url(w.logo)}" alt="">`:''}<span>${esc(w.title)}</span><em>${l.length}명</em></summary><div class="bgrid">${l.map(row).join('')}</div></details>`});
+    const n=f(none);if(n.length)h+=`<details class="bw" data-ow="_" ${q||openW.has('_')?'open':''}><summary><span>작품 미지정</span><em>${n.length}명</em></summary><div class="bgrid">${n.map(row).join('')}</div></details>`;
+    $('#bl').innerHTML=h||'<p class="sm">조건에 맞는 봇이 없어요.</p>'};
+  $('#M').innerHTML=`<div class="box"><h2>봇 목록</h2><p class="sm">작품을 눌러 펼쳐 보세요. 봇을 누르면 그 봇의 미니홈피로 이동해요.</p><input id="q" placeholder="봇 아이디 검색"><div id="bl" style="margin-top:10px"></div></div>`;
+  $('#q').oninput=draw;draw();
 }
+document.addEventListener('toggle',e=>{const o=e.target.dataset&&e.target.dataset.ow;if(o&&!($('#q')&&$('#q').value))e.target.open?openW.add(o):openW.delete(o)},true);
 const okc=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#b5adb3';
 function bot(){
   const k=vid,p=PR.find(x=>x.id===k),h=p?.handle||L.find(l=>l.handle.toLowerCase()===k)?.handle||k;
@@ -186,15 +241,15 @@ function bot(){
   const gb=G.filter(g=>g.host===k),dy=D.filter(d=>d.handle.toLowerCase()===k),own=!!me.kh&&(p?p.owner_key===me.kh:L.some(l=>l.handle.toLowerCase()===k&&l.owner_key===me.kh));
   $('#M').innerHTML=`<div class="box" style="border-top:6px solid ${okc(p?.color)}"><button class="b o x" data-a="go" data-v="bots">← 봇 목록</button>
   <div class="row" style="justify-content:flex-start;gap:16px;margin-top:12px">${av(h,'big')}<div><h2>@${esc(h)}</h2><a href="https://x.com/${esc(h)}" target="_blank" rel="noopener" style="color:var(--rose)">X 프로필 열기</a></div></div>
-  <p>${esc(p?.bio)}</p>${L.filter(l=>l.handle.toLowerCase()===k).map(l=>{const c=C.find(x=>x.id===l.char_id);return c?`<span class="chip" style="display:inline-block;margin:2px 6px 2px 0;padding:2px 10px">${esc(c.name)} (${esc(W.find(w=>w.id===c.work_id)?.title)}) ${mine(l)?`<button class="b x" data-a="del" data-t="links" data-id="${l.id}">×</button>`:''}</span>`:''}).join('')}${own?`<div style="margin-top:14px;padding:14px;border:1.5px dashed var(--line);border-radius:14px"><h3>내 프로필 수정</h3><textarea id="pb2" rows="2" placeholder="자기소개">${esc(p?.bio)}</textarea><label class="sm">프로필 이미지 <input id="pf2" type="file" accept="image/*"></label><label class="sm">포인트 컬러 <input id="pc2" type="color" value="${okc(p?.color)}" style="width:60px;padding:0"></label> <button class="b" data-a="saveprof2" data-id="${esc(h)}">저장</button></div>`:''}${adm&&p?`<p><button class="b o x" data-a="del" data-t="profiles" data-id="${esc(k)}">프로필 삭제 (관리자)</button></p>`:''}</div>
-  <div class="box"><h3>방명록</h3>${gb.map(g=>`<div class="ent">${av(g.handle)}<div style="flex:1"><b>@${esc(g.handle)}</b> <span class="sm">${esc(tm(g.created_at))}</span><div>${esc(g.body)}</div></div>${mine(g)||(p&&me.kh&&p.owner_key===me.kh)?`<button class="b x" data-a="del" data-t="guestbook" data-id="${g.id}">삭제</button>`:''}</div>`).join('')||'<p class="sm">첫 방명록을 남겨 보세요.</p>'}
+  <p>${esc(p?.bio)}</p>${L.filter(l=>l.handle.toLowerCase()===k).map(l=>{const c=C.find(x=>x.id===l.char_id);return c?`<span class="chip" style="display:inline-block;margin:2px 6px 2px 0;padding:2px 10px">${esc(c.name)} (${esc(W.find(w=>w.id===c.work_id)?.title)}) ${mine(l)?`<button class="b x" data-a="del" data-t="links" data-id="${l.id}">×</button>`:''}</span>`:''}).join('')}${own||adm?`<div style="margin-top:14px;padding:14px;border:1.5px dashed var(--line);border-radius:14px"><h3>${own?'내 프로필 수정':'프로필 수정 (관리자)'}</h3><textarea id="pb2" rows="2" placeholder="자기소개">${esc(p?.bio)}</textarea><label class="sm">프로필 이미지 <input id="pf2" type="file" accept="image/*"></label><label class="sm">포인트 컬러 <input id="pc2" type="color" value="${okc(p?.color)}" style="width:60px;padding:0"></label> <button class="b" data-a="saveprof2" data-id="${esc(h)}">저장</button></div>`:''}${adm&&p?`<p><button class="b o x" data-a="del" data-t="profiles" data-id="${esc(k)}">프로필 삭제 (관리자)</button></p>`:''}</div>
+  <div class="box"><h3>방명록</h3>${gb.slice(0,gbN).map(g=>`<div class="ent">${av(g.handle)}<div style="flex:1"><b>@${esc(g.handle)}</b> <span class="sm">${esc(tm(g.created_at))}</span><div>${esc(g.body)}</div></div>${mine(g)||(p&&me.kh&&p.owner_key===me.kh)?`<button class="b x" data-a="del" data-t="guestbook" data-id="${g.id}">삭제</button>`:''}</div>`).join('')||'<p class="sm">첫 방명록을 남겨 보세요.</p>'}${gb.length>gbN?`<p style="text-align:center"><button class="b o x" data-a="more" data-k="gb">더 보기 (${gb.length-gbN}개 남음)</button></p>`:''}
   <input id="hh" placeholder="내 봇 아이디 (@ 제외)" value="${esc(me.handle)}"><textarea id="gb" rows="2" placeholder="방명록 남기기"></textarea><button class="b" data-a="gpost" data-id="${esc(k)}">남기기</button><div class="msg">${esc(flash)}</div></div>
-  <div class="box"><h3>공개 다이어리</h3>${dy.map(d=>`<div class="ent"><div style="flex:1"><span class="sm">${esc(tm(d.created_at))}</span><div>${esc(d.body)}</div></div></div>`).join('')||'<p class="sm">아직 공개한 일기가 없어요.</p>'}</div>`;
+  <div class="box"><h3>공개 다이어리</h3>${dy.slice(0,6).map(d=>`<div class="ent"><div style="flex:1"><span class="sm">${esc(tm(d.created_at))}</span><div>${esc(d.body)}</div></div></div>`).join('')||'<p class="sm">아직 공개한 일기가 없어요.</p>'}</div>`;
 }
 function diary(){
   const all=[...D,...MP.diary].sort((a,b)=>a.created_at<b.created_at?1:-1);
   $('#M').innerHTML=`<div class="box"><h2>다이어리</h2><p class="sm">오늘의 이야기를 적어 보세요. 공개하면 내 미니홈피에도 보여요.</p><input id="hh" placeholder="내 봇 아이디 (@ 제외)" value="${esc(me.handle)}"><textarea id="dbody" rows="3" placeholder="오늘의 기록"></textarea><label class="sm"><input type="checkbox" id="dp"> 나만 보기</label> <button class="b" data-a="dpost">저장</button><div class="msg">${esc(flash)}</div></div>
-  <div class="box">${all.map(d=>`<div class="ent">${av(d.handle)}<div style="flex:1"><b>@${esc(d.handle)}</b> ${d.is_private?'<span class="sm">(나만 보기)</span> ':''}<span class="sm">${esc(tm(d.created_at))}</span><div>${esc(d.body)}</div></div>${mine(d)?`<button class="b x" data-a="del" data-t="diary" data-id="${d.id}">삭제</button>`:''}</div>`).join('')||'<p class="sm">아직 일기가 없어요.</p>'}</div>`;
+  <div class="box">${all.slice(0,dyN).map(d=>`<div class="ent">${av(d.handle)}<div style="flex:1"><b>@${esc(d.handle)}</b> ${d.is_private?'<span class="sm">(나만 보기)</span> ':''}<span class="sm">${esc(tm(d.created_at))}</span><div>${esc(d.body)}</div></div>${mine(d)?`<button class="b x" data-a="del" data-t="diary" data-id="${d.id}">삭제</button>`:''}</div>`).join('')||'<p class="sm">아직 일기가 없어요.</p>'}${all.length>dyN?`<p style="text-align:center"><button class="b o" data-a="more" data-k="dy">더 보기 (${all.length-dyN}개 남음)</button></p>`:''}</div>`;
 }
 function ev(){
   const so=(a,b)=>(b.pin?1:0)-(a.pin?1:0)||String(b.created_at).localeCompare(String(a.created_at));
@@ -209,6 +264,8 @@ function ev(){
 const GUIDE="안녕하세요! 🌸 PRECURE ALL STARS에 오신 걸 환영해요.\n여기는 프리큐어 수동봇 운영자들이 모여서 일정도 나누고, 다이어리도 꾸미고, 서로 놀러 다니는 작은 공간이에요.\n✅ 로그인도, 가입도 없어요! 링크만 열면 바로 쓸 수 있어요.\n\n━━━━━━━━━━━━━━\n🚀 제일 먼저 이것만 하세요 (1분이면 끝!)\n1️⃣ 위쪽 메뉴의 「내 정보」를 눌러요.\n2️⃣ 내 봇의 X 아이디를 적고(@는 빼고!) 「저장」을 눌러요.\n3️⃣ 같은 화면 아래 「내가 맡은 캐릭터」에서 작품과 캐릭터를 고르고 「캐릭터 추가」를 눌러요. (여러 명 맡았다면 계속 추가!)\n끝! 이제 「봇 목록」에 내가 나와요 🎉\n(내 캐릭터가 목록에 없으면 「새 캐릭터 이름 직접 입력」을 골라서 이름을 적으면 돼요)\n\n━━━━━━━━━━━━━━\n📅 달력\n• 날짜를 누르면 그날 사람들이 남긴 기록이 쭉 나와요. 누가 몇 시에 썼는지도 보여요 👀\n• 같은 창에서 내 기록도 바로 남길 수 있어요. 아이디를 적고, 글을 쓰고, 「기록하기」!\n• 「나만 보기」에 체크하면 나만 볼 수 있어요 🔒\n• 스티커를 붙이면 다꾸처럼 날짜 칸이 꾸며져요 ✨\n\n🌈 프리큐어\n• 역대 프리큐어 작품이 모여 있어요. 로고를 누르면 그 작품의 캐릭터들이 나와요.\n• 캐릭터 카드에는 그 캐릭터를 맡은 봇들의 X 아이디가 있어요. 아이디를 누르면 바로 X로 이동해요 🐦\n• 카드 아래 칸에 내 아이디를 적고 「추가」를 누르면 내 아이디도 올라가요.\n• 한 사람이 캐릭터를 여러 명 맡아도 괜찮아요. 캐릭터마다 등록하면 돼요 👯\n\n🤖 봇 목록\n• 등록된 봇들이 모여 있어요. 아이디로 검색할 수 있어요 🔍\n• 봇을 누르면 그 봇의 미니홈피로 들어가요. 프로필, 방명록, 공개 다이어리가 있어요 🏠\n• 방명록에 응원 한마디 남겨 보세요 💌\n\n📔 다이어리\n• 오늘 있었던 일, 봇 운영 이야기를 적는 곳이에요.\n• 공개로 쓰면 내 미니홈피에도 나오고, 「나만 보기」로 쓰면 나만 볼 수 있어요 🔒\n\n📣 공지·이벤트\n• 공지사항은 운영자만 써요.\n• 이벤트(합작, 교류, 기념일 등)는 누구나 올릴 수 있어요! 제목, 날짜, 내용을 적어서 같이 놀 사람을 모아 보세요 🎊\n\n🎀 스티커\n• 투명 배경 PNG 그림을 올려서 나만의 스티커를 만들어요.\n• 「모두와 공유」를 켜면 다른 사람도 쓸 수 있어요 🎁\n• 올린 스티커는 달력에서 날짜를 누르고 「스티커 붙이기」로 붙여요. 크기와 기울기도 바꿀 수 있어요.\n\n👤 내 정보\n• 프로필 사진, 자기소개, 나만의 색깔을 정할 수 있어요 🎨\n• ⚠️ 「내 복구 코드」를 꼭 복사해서 메모해 두세요!\n  인터넷 사용 기록을 지우면 내 글을 지울 수 있는 열쇠와 「나만 보기」 글이 안 보이게 돼요. 그때 복구 코드를 붙여넣으면 다시 돌아와요 🔑 (남에게 알려 주면 안 돼요!)\n\n━━━━━━━━━━━━━━\n💡 알아 두면 좋아요\n• 쓴 글은 인터넷 기록을 지워도 사라지지 않아요 (서버에 저장돼요) 💾\n• 내가 쓴 글은 내 컴퓨터(휴대폰)에서만 지울 수 있어요. 잘못 올라온 글은 운영자에게 알려 주세요 🙏\n• 음악이 듣고 싶으면 맨 위 오른쪽 「♪ 재생」을 눌러요 🎵\n• 서로 예의를 지키면서 즐겁게 놀아요 💕\n• 사용하면서 불편한 점은 https://asked.kr/reminiscence162 로 문의 부탁드려요 💌";
 function gv(){$('#M').innerHTML=`<div class="box"><h2>📖 처음 오셨나요? 이용 안내서</h2><p style="font-size:21px;font-weight:700;color:var(--rose);margin:10px 0 0">💻 PC로 이용하시는 것을 권장해요!</p><div style="white-space:pre-wrap;margin-top:12px">${lk(GUIDE)}</div><p style="text-align:center;margin-top:18px"><button class="b" data-a="go" data-v="home">💖 사용하러 가기</button></p></div>`}
 function myBots(){const m=new Map();PR.filter(p=>me.kh&&p.owner_key===me.kh).forEach(p=>m.set(p.id,p.handle));L.filter(l=>me.kh&&l.owner_key===me.kh).forEach(l=>{const k=l.handle.toLowerCase();if(!m.has(k))m.set(k,l.handle)});return [...m]}
+function more(){$('#M').innerHTML=`<div class="box"><h2>더보기</h2><div class="more">${[['ev','공지 · 이벤트'],['stk','스티커'],['me','내 정보'],['guide','이용 가이드']].map(([x,t])=>`<button class="mr" data-a="go" data-v="${x}">${t}</button>`).join('')}<a class="mr" href="https://asked.kr/reminiscence162" target="_blank" rel="noopener">문의하기</a><button class="mr" data-a="adm">관리자 ${adm?'(켜짐)':''}</button></div></div>`}
+let dyN=8,gbN=6,openW=new Set(),bq='';
 function mepage(){
   const p=prof(me.handle);
   $('#M').innerHTML=`<div class="box"><h2>내 봇</h2><p class="sm">내가 등록한 봇이에요. 「프로필 수정」을 누르면 그 봇 페이지에서 사진·소개·색을 바로 고칠 수 있어요.</p>${myBots().map(([k,h])=>`<div class="ent" style="align-items:center">${av(h)}<b style="flex:1">@${esc(h)}</b><button class="b o x" data-a="bot" data-id="${esc(k)}">프로필 수정</button></div>`).join('')||'<p class="sm">아직 등록한 봇이 없어요. 아래에서 아이디를 저장하거나 프리큐어 메뉴에서 등록해 보세요.</p>'}</div>
@@ -225,8 +282,9 @@ function mepage(){
   <input id="kc" readonly value="${esc(me.key)}"><button class="b o x" data-a="copykey">복사</button><input id="kr" placeholder="복구 코드 붙여넣기"><button class="b" data-a="restore">복구하기</button></div>`;
 }
 function stk(){
+  const list=S.filter(s=>s.owner_key===me.kh||s.shared);
   $('#M').innerHTML=`<div class="box"><h2>스티커 보관함</h2><p class="sm">투명 배경 PNG, JPG, WebP를 올릴 수 있어요. 공유를 켜면 모두가 쓸 수 있어요.</p><input id="sn" placeholder="스티커 이름"><input id="sf" type="file" accept="image/png,image/jpeg,image/webp"><label class="sm"><input type="checkbox" id="sh" checked> 모두와 공유</label> <button class="b" data-a="upl">올리기</button><div class="msg">${esc(flash)}</div></div>
-  <div class="box"><div class="grid">${S.filter(s=>s.owner_key===me.kh||s.shared).map(s=>`<div class="card"><img class="ch" src="${url(s.img)}" alt=""><div>${esc(s.name)}</div><div class="sm">${s.owner_key===me.kh?'내 스티커':'공유 스티커'}</div>${mine(s)?`<button class="b x" data-a="del" data-t="stickers" data-id="${s.id}">삭제</button>`:''}</div>`).join('')||'<p class="sm">아직 스티커가 없어요.</p>'}</div></div>`;
+  <div class="box"><div class="row"><h3>스티커 ${list.length}개</h3><span class="sm sw">옆으로 넘겨 보세요</span></div><div class="srw"><button class="b o x sa" data-a="slide" data-d="-1">◀</button><div class="sg" id="sg">${list.map(s=>`<div class="card sc"><img class="ch" src="${url(s.img)}" alt=""><div class="sn">${esc(s.name)}</div><div class="sm">${s.owner_key===me.kh?'내 스티커':'공유 스티커'}</div>${mine(s)?`<button class="b x" data-a="del" data-t="stickers" data-id="${s.id}">삭제</button>`:''}</div>`).join('')||'<p class="sm">아직 스티커가 없어요.</p>'}</div><button class="b o x sa" data-a="slide" data-d="1">▶</button></div></div>`;
 }
 
 /* ---------- 동작 ---------- */
@@ -242,7 +300,11 @@ document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-a]');if(!t||(t.dataset.a==='close'&&e.target!==t))return;const d=t.dataset;
   curA=d.a;switch(d.a){
    case 'go':return go(d.v);
-   case 'saveprof2':return run(async()=>{const h=d.id;must(await sb.rpc('save_profile',{p_key:me.key,p_handle:h,p_avatar:await up($('#pf2').files[0]),p_bio:$('#pb2').value,p_color:$('#pc2').value}));me.handle=h;saveMe()});
+   case 'slide':{const g=$('#sg');if(g)g.scrollBy({left:+d.d*g.clientWidth*.8,behavior:'smooth'});return}
+   case 'more':if(d.k==='dy')dyN+=8;else gbN+=6;return render();
+   case 'saveprof2':return run(async()=>{const h=d.id,p=prof(h),own=!!me.kh&&(p?p.owner_key===me.kh:L.some(l=>l.handle.toLowerCase()===h.toLowerCase()&&l.owner_key===me.kh)),a=await up($('#pf2').files[0]);
+     if(!own&&adm){must(await sb.rpc('admin_save_profile',{p_adm:adm,p_handle:h,p_avatar:a,p_bio:$('#pb2').value,p_color:$('#pc2').value}))}
+     else{must(await sb.rpc('save_profile',{p_key:me.key,p_handle:h,p_avatar:a,p_bio:$('#pb2').value,p_color:$('#pc2').value}));me.handle=h;saveMe()}});
    case 'setsched':return run(async()=>{const s=$('#ss1').value,e=$('#se1').value;must(await sb.rpc('admin_set_schedule',{p_adm:adm,p_series:vid,p_start:s?new Date(s).toISOString():null,p_end:e?new Date(e).toISOString():null,p_art:await up($('#sa1').files[0])||''}))});
    case 'addchar':return run(async()=>{const n=$('#acn').value.trim();if(!n)throw new Error('캐릭터 이름을 적어 주세요.');if(C.some(c=>c.work_id===vid&&c.name.replace(/\s/g,'')===n.replace(/\s/g,'')))throw new Error('이미 같은 이름의 캐릭터가 있어요.');must(await sb.from('characters').insert({id:crypto.randomUUID(),work_id:vid,name:n,img:await up($('#aci').files[0])||null,owner_key:me.key}))});
    case 'bulkchar':return run(async()=>{const ns=$('#acb').value.split('\n').map(x=>x.trim()).filter(Boolean).filter(n=>!C.some(c=>c.work_id===vid&&c.name.replace(/\s/g,'')===n.replace(/\s/g,'')));if(!ns.length)throw new Error('추가할 새 이름이 없어요. 한 줄에 한 명씩 적어 주세요.');must(await sb.from('characters').insert(ns.map(n=>({id:crypto.randomUUID(),work_id:vid,name:n,owner_key:me.key}))))});
