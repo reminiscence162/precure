@@ -136,6 +136,8 @@ button.b.o{background:none;color:var(--rose)}button.b.x{padding:0 11px;font-size
 .dr img{max-height:260px;max-width:80%;object-fit:contain;animation:rise 1s ease-out both}
 @media(max-width:760px){.d .mm u{display:none}.d .mm{font-size:10px}}
 .mi{height:15px;width:15px;border-radius:50%;object-fit:cover;object-position:50% 15%;vertical-align:middle}
+.bw0{opacity:.6;display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:700}
+.bw0 img{height:30px;width:76px;object-fit:contain}.bw0 em{margin-left:auto;font-style:normal;font-weight:400;color:var(--sub);font-size:13px}
 footer{text-align:center;padding:10px 0 40px}footer a{color:var(--sub);font-size:13px}
 @media(max-width:760px){nav{order:3;flex:1 0 100%;justify-content:flex-start}.d{min-height:0}}
 </style></head><body>
@@ -205,7 +207,7 @@ const DRAW_MSG=['오늘도 큐어 파워 충전 완료! ✨','오늘 하루, 당
 let drawnDay='',AD={reports:[],pend:[]};
 const memIc=x=>{const ch=x.char_id&&C.find(c=>c.id===x.char_id),im=url(x.img)||url(ch?.img);return im?`<img class="mi" src="${im}" alt="">`:(x.kind==='birthday'?'🎂':'🎉')};
 const memOn=(mo,da,yr)=>MM.filter(x=>x.month===mo&&x.day===da).map(x=>({ic:memIc(x),t:x.title+(x.kind!=='birthday'&&x.year&&yr>x.year?` (${yr-x.year}주년)`:'')}));
-const memCell=(mo,da,yr)=>memOn(mo,da,yr).map(x=>`<span class="mm" title="${esc(x.t)}"><i style="font-style:normal">${x.ic}</i> <u>${esc(x.t)}</u></span>`).join('');
+const memCell=(mo,da,yr)=>memOn(mo,da,yr).map(x=>`<span class="mm" title="${esc(x.t)}"><i style="font-style:normal">${x.ic}</i> <u>${esc(x.t.replace(/\([^)]*\)/,''))}</u></span>`).join('');
 async function loadAdm(){if(!adm)return;const [a,b]=await Promise.all([sb.rpc('admin_reports',{p_adm:adm}),sb.rpc('admin_pending_stickers',{p_adm:adm})]);AD={reports:a.data||[],pend:b.data||[],err:(a.error||b.error||{}).message};render()}
 function draw(){const today=iso(new Date());let seed=0;for(const ch of me.key+today)seed=(seed*31+ch.charCodeAt(0))>>>0;
   let pool=C.filter(c=>url(c.img));if(!pool.length)pool=C;const c=pool.length?pool[seed%pool.length]:null,w=c&&W.find(x=>x.id===c.work_id);
@@ -285,7 +287,7 @@ function bots(){
   PR.forEach(p=>{if(!L.some(l=>l.handle.toLowerCase()===p.id))none[p.id]={h:p.handle,k:p.id,cs:[]}});
   const row=b=>`<div class="brow" data-a="bot" data-id="${esc(b.k)}">${av(b.h)}<div class="bi"><b>@${esc(b.h)}</b><div class="sm">${esc(b.cs.join(', '))||'&nbsp;'}</div></div></div>`;
   const draw=()=>{const q=$('#q').value.toLowerCase().trim();const f=o=>Object.values(o||{}).filter(b=>b.h.toLowerCase().includes(q));let h='';
-    W.forEach(w=>{const l=f(by[w.id]);if(!l.length)return;h+=`<details class="bw" data-ow="${esc(w.id)}" ${q||openW.has(w.id)?'open':''}><summary>${url(w.logo)?`<img src="${url(w.logo)}" alt="">`:''}<span>${esc(w.title)}</span><em>${l.length}명</em></summary><div class="bgrid">${l.map(row).join('')}</div></details>`});
+    W.forEach(w=>{const l=f(by[w.id]);if(!l.length){if(!q)h+=`<div class="bw bw0">${url(w.logo)?`<img src="${url(w.logo)}" alt="">`:''}<span>${esc(w.title)}</span><em>아직 봇이 없어요</em></div>`;return}h+=`<details class="bw" data-ow="${esc(w.id)}" ${q||openW.has(w.id)?'open':''}><summary>${url(w.logo)?`<img src="${url(w.logo)}" alt="">`:''}<span>${esc(w.title)}</span><em>${l.length}명</em></summary><div class="bgrid">${l.map(row).join('')}</div></details>`});
     const n=f(none);if(n.length)h+=`<details class="bw" data-ow="_" ${q||openW.has('_')?'open':''}><summary><span>작품 미지정</span><em>${n.length}명</em></summary><div class="bgrid">${n.map(row).join('')}</div></details>`;
     $('#bl').innerHTML=h||'<p class="sm">조건에 맞는 봇이 없어요.</p>'};
   $('#M').innerHTML=`<div class="box"><h2>봇 목록</h2><p class="sm">작품을 눌러 펼쳐 보세요. 봇을 누르면 그 봇의 미니홈피로 이동해요.</p><input id="q" placeholder="봇 아이디 검색"><div id="bl" style="margin-top:10px"></div></div>`;
@@ -399,7 +401,7 @@ document.addEventListener('click',async e=>{
    case 'close':md=false;return render();
    case 'mv':cur=new Date(cur.getFullYear(),cur.getMonth()+ +d.n,1);return reload();
    case 'adm':e.preventDefault();{const c=prompt('관리자 암호를 입력하세요 (해제하려면 빈칸)');if(c===null)return;const ok=c?(await sb.rpc('check_admin',{p_adm:c})).data:false;adm=ok?c:'';try{localStorage.setItem('adm',adm)}catch(x){}alert(ok?'관리자 모드가 켜졌어요.':c?'암호가 달라요.':'관리자 모드를 껐어요.');return render()}
-   case 'del':if(!confirm('삭제할까요?'))return;return run(async()=>must(await sb.rpc('remove_row',{p_tbl:d.t,p_id:d.id,p_key:me.key,p_adm:adm||null})));
+   case 'del':if(!confirm(d.t==='works'?'⚠️ 작품을 삭제하면 이 작품의 캐릭터와 등록된 X 아이디가 모두 사라져요. 정말 삭제할까요?':'삭제할까요?'))return;return run(async()=>must(await sb.rpc('remove_row',{p_tbl:d.t,p_id:d.id,p_key:me.key,p_adm:adm||null})));
    case 'post':return run(async()=>{const h=hand(),b=$('#eb').value.trim();if(!b)return;must(await sb.from('entries').insert({day:sel,handle:h,body:b,is_private:$('#ep').checked,owner_key:me.key}))});
    case 'place':return run(async()=>{const s=S.find(x=>x.id==$('#sk').value);must(await sb.from('placed').insert({day:sel,img:s.img,size:+$('#ss').value,rot:+$('#sr').value,handle:null,owner_key:me.key}))});
    case 'upl':return run(async()=>{const n=$('#sn').value.trim(),img=await up($('#sf').files[0]);if(!n||!img)throw new Error('이름과 이미지 파일을 모두 넣어 주세요.');must(await sb.from('stickers').insert({name:n,img,handle:null,shared:$('#sh').checked,owner_key:me.key}))});
